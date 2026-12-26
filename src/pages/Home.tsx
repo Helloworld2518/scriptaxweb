@@ -1,21 +1,40 @@
+import { useEffect, useState } from "react";
 import ArticleCarousel from "../components/ArticleCarousel";
 import Button from "../components/Button";
 import Hero from "../components/Hero";
 import Section from "../components/Section";
 import ServiceCard from "../components/ServiceCard";
 import SmartLink from "../components/SmartLink";
-import { articles, images, methodItems, offices, services } from "../data/content";
-
+import { loadArticles } from "../data/blog";
+import { Article, articles, images, methodItems, offices, services } from "../data/content";
+import Insights from "./Insights";
 const tiles = [
   { title: "Mail, call or chat with us.", text: "We are happy to help you move forward.", href: "/contact" },
-  { title: "Careers at Archipel Tax Advice", text: "Ready to start yours?", href: "/careers" },
+  { title: "Careers at Scriptax", text: "Ready to start yours?", href: "/careers" },
   { title: "Locate our offices", text: offices.map((o) => o.city).join(" · "), href: "/contact" },
 ];
 
 export default function Home() {
+
+  const [articles, setArticles] = useState<Article[]>([]);
+
+  useEffect(() => {
+    let active = true;
+
+    loadArticles()
+      .then((data) => {
+        if (active) setArticles(data);
+      })
+      .catch((err) => console.error("Gagal memuat artikel:", err));
+
+    return () => {
+      active = false;
+    };
+  }, []);
+
   return (
     <>
-      <Hero />
+      <Hero articles={articles} />
 
       <Section id="about" title="Who we are">
         <div className="about">
@@ -25,17 +44,13 @@ export default function Home() {
           </div>
           <div className="about__text">
             <p className="lead">
-              Your boutique tax firm. Mixing industry best practices and resourceful experts with current day
-              technologies, to arrive at better insights faster and find the advancement in your tax functions.
+              Scriptax is an Indonesian business advisory boutique—clarity for what’s next. As an independent firm, we support founders, investors, management teams and private clients as they build, structure and expand, with a particular affinity for the technology and scale-up ecosystem. We are drawn to the discipline and imagination that define that space, and work closely with the people shaping it.
             </p>
             <p>
-              We are driven professionals because we simply enjoy tax law. Taxes are meant to serve the greater good,
-              and can offer guidance and support to building something great. But legislation is complex and obscure,
-              which is why results can sometimes be just the opposite.
+              Our work combines commercial strategy, transaction support and tax-risk mitigation, supported by carefully maintained international relationships and, where formal tax or legal work is required, by licensed tax advisers and lawyers. We advise across the corporate arc, from early-stage ventures to listed groups. Alongside this, we advise investors and private clients—including funds, founders and internationally mobile individuals—with an emphasis on continuity, discretion and long-term perspective.
             </p>
             <p>
-              We help you prevent such unwanted effects and oversee your obligations. Most importantly, we help you
-              seize the opportunities that tax law offers. That’s how we want to help you move forward.
+              We allow our clients to stay focused on what they are building, knowing the foundation is taken care of. Hence our slogan: clarity for what’s next.
             </p>
             <div className="row">
               <Button href="/experts">Meet our team</Button>

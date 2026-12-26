@@ -13,6 +13,12 @@ import Insights from "./pages/Insights";
 import Login from "./pages/Login";
 import NotFound from "./pages/NotFound";
 import Register from "./pages/Register";
+import Dashboard from "./pages/admin/Dashboard";
+import Blog, { BlogList } from "./pages/admin/Blog";
+import BlogPostEditor from "./pages/admin/BlogPostEditor";
+import Careers from "./pages/admin/Careers";
+import Contacts from "./pages/admin/Contacts";
+import AdminLayout from "./layouts/AdminLayout";
 
 export default function App() {
   return (
@@ -32,6 +38,17 @@ export default function App() {
       </Route>
       <Route path="login" element={<Login />} />
       <Route path="forgot-password" element={<ForgotPassword />} />
+      <Route path="register" element={<Register></Register>} />
+      <Route path="admin" element={<AdminLayout />}>
+        <Route index element={<Dashboard />} />
+        <Route path="blog" element={<Blog />}>
+          <Route index element={<BlogList />} />
+          <Route path="new" element={<BlogPostEditor />} />
+          <Route path=":slug/edit" element={<BlogPostEditor />} />
+        </Route>
+        <Route path="careers" element={<Careers />} />
+        <Route path="contacts" element={<Contacts />} />
+      </Route>
     </Routes>
   );
 }

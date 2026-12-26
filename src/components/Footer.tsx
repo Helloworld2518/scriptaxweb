@@ -15,9 +15,9 @@ export default function Footer() {
         <div>
           <h3>Contact</h3>
           <p>{company.name}<br />{company.phone}<br /><a href={`mailto:${company.email}`}>{company.email}</a></p>
-          <p className="footer__social">
+          {/* <p className="footer__social">
             {company.socials.map((s) => <SmartLink key={s.label} href={s.href}>{s.label}</SmartLink>)}
-          </p>
+          </p> */}
           <h3>We were awarded:</h3>
           <img src={images.award} alt="Award" loading="lazy" />
         </div>
