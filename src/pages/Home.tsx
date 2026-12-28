@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import ArticleCarousel from "../components/ArticleCarousel";
 import Button from "../components/Button";
 import Hero from "../components/Hero";
+import Infografic from "../assets/infographic.svg";
 import Jakarta from "../assets/Jakarta.svg";
 import Section from "../components/Section";
 import ServiceCard from "../components/ServiceCard";
@@ -84,7 +85,7 @@ export default function Home() {
             <p>We’re always looking for a challenge. Don’t hesitate to ask for the possibilities we can offer you.</p>
             <Button href="/contact">Ask for the possibilities</Button>
           </div>
-          <img src={images.method} alt="Our method infographic" loading="lazy" />
+          <img src={Infografic} alt="Our method infographic" loading="lazy" />
         </div>
       </Section>
 
