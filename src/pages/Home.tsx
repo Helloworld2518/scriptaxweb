@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import ArticleCarousel from "../components/ArticleCarousel";
 import Button from "../components/Button";
 import Hero from "../components/Hero";
+import Jakarta from "../assets/Jakarta.svg";
 import Section from "../components/Section";
 import ServiceCard from "../components/ServiceCard";
 import SmartLink from "../components/SmartLink";
@@ -39,8 +40,7 @@ export default function Home() {
       <Section id="about" title="Who we are">
         <div className="about">
           <div className="about__imgs">
-            <img src={images.office} alt="Archipel The Hague office" loading="lazy" />
-            <img src={images.team} alt="Archipel team" loading="lazy" />
+            <img src={Jakarta} alt="Scriptax office" loading="lazy" width={100}/>
           </div>
           <div className="about__text">
             <p className="lead">

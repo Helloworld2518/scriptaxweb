@@ -23,7 +23,7 @@ export interface Audience {
 }
 export interface StaticPage { title: string; intro: string; sections: { heading: string; text: string }[]; list?: string[]; showClients?: boolean; showCareers?: boolean }
 
-export const img = (seed: string, w = 768, h = 512) => `https://picsum.photos/seed/${seed}/${w}/${h}`;
+export const img = (seed: string, w = 768, h = 512) => ``;
 
 export const imgAssets = {
   multinationalsCorporates,
@@ -45,7 +45,7 @@ export const mainNav: Link[] = [
   { label: "About us", href: "/about-us" },
   { label: "Our Method & Rates", href: "/our-method" },
   { label: "Our experts", href: "/experts" },
-  { label: "Clients", href: "/clients" },
+  { label: "Our Focus", href: "/OurFocus" },
   { label: "Careers", href: "/careers" },
   { label: "Contact", href: "/contact" },
 ];
@@ -280,17 +280,17 @@ export const staticPages: Record<string, StaticPage> = {
     { heading: "Rates", text: "Rates depend on the seniority of the team and the scope of the project. Ask for a non-binding offer and receive it within 24 hours." }] },
 
     //Clients: Belum diset
-  clients: { title: "Clients", intro: "Multinationals, scale-ups, family businesses and private clients trust us with their tax positions.", showClients: true, sections: [] },
+  OurFocus: { title: "Our Focus", intro: "We specialise in tax advice for organisations and individuals navigating complexity — from cross-border structures to personal wealth planning.", showClients: true, sections: [] },
 
-  careers: { title: "Careers at Archipel Tax Advice", intro: "Ready to start yours? We are always looking for driven tax professionals.", showCareers: true, sections: [
+  careers: { title: "Careers at Scriptax", intro: "Ready to start yours? We are always looking for driven tax professionals.", showCareers: true, sections: [
     { heading: "Working at Archipel", text: "Direct lines, quick decisions and room to grow in a boutique setting." }] },
 
 };
 
 export const company = {
   name: "Scriptax Tax Advice",
-  phone: "+62 812-6600-4000",
-  email: "Scriptax.idn@gmail.com",
+  phone: "+62 878-7080-8234",
+  email: "Scriptax.idn@scriptax.id",
   // socials: [
   //   { label: "Facebook", href: "https://www.facebook.com/ArchipelTaxAdvice/" },
   //   { label: "Instagram", href: "https://www.instagram.com/archipeltaxadvice/" },

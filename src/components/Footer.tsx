@@ -18,13 +18,9 @@ export default function Footer() {
           {/* <p className="footer__social">
             {company.socials.map((s) => <SmartLink key={s.label} href={s.href}>{s.label}</SmartLink>)}
           </p> */}
-          <h3>We were awarded:</h3>
-          <img src={images.award} alt="Award" loading="lazy" />
+          
         </div>
-        <div>
-          <h3>We are an Independent Alliance Member of:</h3>
-          <img src={images.alliance} alt="Alliance" loading="lazy" />
-        </div>
+        
         <div>
           <h3>Newsletter</h3>
           <NewsletterForm />
