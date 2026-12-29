@@ -53,9 +53,17 @@ export default function ContentPage({ page }: { page: StaticPage }) {
       <Section>
         <div className="prose">
           <p className="lead">{page.intro}</p>
+          
           {page.sections.map((s) => (
             <div key={s.heading}><h2>{s.heading}</h2><p>{s.text}</p></div>
           ))}
+          {page.image && (
+            <img
+              className="page-content-image"
+              src={page.image}
+              alt={page.title}
+            />
+          )}
           {page.list && <ul className="ticks">{page.list.map((l) => <li key={l}>{l}</li>)}</ul>}
           {page.showCareers && (
             <section aria-labelledby="open-positions-title">

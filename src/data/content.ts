@@ -10,6 +10,7 @@ import img13 from "../assets/13.svg";
 import img16 from "../assets/16.svg";
 import img17 from "../assets/17.svg";
 import img19 from "../assets/19.svg";
+import aboutUsPict from "../assets/about-us pict.jpg";
 
 export interface Link { label: string; href: string }
 export interface Article { slug: string; title: string; date: string; image: string; href: string }
@@ -21,7 +22,7 @@ export interface Audience {
   focus: string[]; method: string[]; expertSlugs: string[]; infographic: string;
   quote: { text: string; name: string; role: string };
 }
-export interface StaticPage { title: string; intro: string; sections: { heading: string; text: string }[]; list?: string[]; showClients?: boolean; showCareers?: boolean }
+export interface StaticPage { title: string; intro: string; image?: string; sections: { heading: string; text: string }[]; list?: string[]; showClients?: boolean; showCareers?: boolean }
 
 export const img = (seed: string, w = 768, h = 512) => ``;
 
@@ -271,7 +272,7 @@ export const audiences: Audience[] = [
 ];
 
 export const staticPages: Record<string, StaticPage> = {
-  "about-us": { title: "About us", intro: "Law & tax advice for founders, growing companies & family businesses", sections: [
+  "about-us": { title: "About us", intro: "Law & tax advice for founders, growing companies & family businesses", image: aboutUsPict, sections: [
     { heading: "Who we are", text: "Scriptax is an Indonesian business advisory boutique—clarity for what’s next. As an independent firm, we support founders, investors, management teams and private clients as they build, structure and expand, with a particular affinity for the technology and scale-up ecosystem. We are drawn to the discipline and imagination that define that space, and work closely with the people shaping it." },
     { heading: "What we do", text: "Our work is technical and deliberate, delivered in a way that reduces friction and restores a sense of ease around complex business and tax matters. We see tax not only as a system of rules, but as part of how companies operate responsibly across borders. Where appropriate, we contribute to public dialogue on business and tax matters, guided by a strong sense of global corporate citizenship and respect for the role of innovation in shaping economies." }] },
     // Our method
@@ -290,7 +291,7 @@ export const staticPages: Record<string, StaticPage> = {
 export const company = {
   name: "Scriptax Tax Advice",
   phone: "+62 878-7080-8234",
-  email: "Scriptax.idn@scriptax.id",
+  email: "info@scriptax.id",
   // socials: [
   //   { label: "Facebook", href: "https://www.facebook.com/ArchipelTaxAdvice/" },
   //   { label: "Instagram", href: "https://www.instagram.com/archipeltaxadvice/" },
